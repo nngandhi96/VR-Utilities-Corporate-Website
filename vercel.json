@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/vr_utilities_corporate_website.html"
+    }
+  ]
+}
