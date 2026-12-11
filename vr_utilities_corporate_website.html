@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VR Utilities (OPC) Pvt. Ltd. | Enterprise BPO & Utility Operations</title>
+  <meta name="description" content="Enterprise BPO, customer experience operations, and utility billing management in Noida, UP. CIN: U82200UW2026OPC255087.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --navy-950: #060D1A;
+      --navy-900: #0B162C;
+      --navy-800: #132342;
+      --blue-600: #1D4ED8;
+      --blue-700: #1E40AF;
+      --blue-50: #EFF6FF;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-400: #94A3B8;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --white: #FFFFFF;
+      --emerald-600: #059669;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+      --shadow-xl: 0 24px 48px -12px rgba(6, 13, 26, 0.18);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-700);
+      background-color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--slate-900);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .serif-accent {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--blue-600);
+      letter-spacing: 0;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Top Executive Bar */
+    .top-strip {
+      background: var(--navy-950);
+      color: var(--slate-400);
+      font-size: 0.78rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .top-strip-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .top-strip strong { color: var(--white); font-weight: 600; }
+
+    /* Sticky Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.18rem;
+      color: var(--slate-900);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate-700);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--blue-600); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--navy-900);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(11, 22, 44, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-600);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--blue-600);
+      color: var(--white);
+    }
+
+    .btn-accent:hover { background: var(--blue-700); }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--slate-900);
+      border-color: var(--slate-200);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--slate-900);
+      background: var(--slate-50);
+    }
+
+    .btn-sm { padding: 0.6rem 1.2rem; font-size: 0.86rem; }
+
+    .mobile-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--slate-200);
+      padding: 0.55rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 1.1rem;
+      color: var(--slate-900);
+      cursor: pointer;
+    }
+
+    /* Hero Section with Subtle Architectural Dot-Grid */
+    .hero {
+      padding: 5.5rem 0 5rem;
+      background-color: var(--white);
+      background-image: radial-gradient(var(--slate-200) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border-bottom: 1px solid var(--slate-200);
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.98) 100%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate-900);
+      margin-bottom: 1.35rem;
+    }
+
+    .pill-badge span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue-600);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.1vw, 3.45rem);
+      font-weight: 800;
+      color: var(--navy-950);
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-sub {
+      font-size: 1.125rem;
+      color: var(--slate-600);
+      margin-bottom: 2.25rem;
+      max-width: 570px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .kpi-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--slate-600);
+      font-weight: 500;
+    }
+
+    /* Executive SLA & Operations Monitor Card */
+    .command-card {
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .command-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .command-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-400);
+      font-weight: 600;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34D399;
+      padding: 0.25rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background: #10B981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10B981;
+    }
+
+    .sla-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .bar-head span { color: var(--slate-300); }
+    .bar-head strong { color: var(--white); }
+
+    .bar-track {
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3B82F6, #34D399);
+      border-radius: 99px;
+    }
+
+    .command-footer {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    /* Section Styling */
+    .section { padding: 5.5rem 0; }
+    .section-soft {
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .sec-head {
+      max-width: 680px;
+      margin-bottom: 3.5rem;
+    }
+
+    .sec-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-600);
+      margin-bottom: 0.65rem;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.85rem, 3vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+
+    .sec-head p {
+      font-size: 1.05rem;
+      color: var(--slate-600);
+    }
+
+    /* Interactive Solution Tabs */
+    .tabs-nav {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      padding: 0.75rem 1.35rem;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--slate-400);
+    }
+
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-900);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem;
+      box-shadow: var(--shadow-md);
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .tab-panel.active { display: grid; }
+
+    .tab-panel h3 {
+      font-size: 1.55rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tab-panel p {
+      color: var(--slate-600);
+      margin-bottom: 1.5rem;
+      font-size: 0.98rem;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--slate-900);
+    }
+
+    .check-item i {
+      color: var(--blue-600);
+      margin-top: 0.2rem;
+    }
+
+    .workflow-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+    }
+
+    .wf-step {
+      display: flex;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px dashed var(--slate-200);
+    }
+
+    .wf-step:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .wf-num {
+      width: 28px;
+      height: 28px;
+      background: var(--blue-600);
+      color: var(--white);
+      border-radius: 50%;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* 7-Day Onboarding Roadmap */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .road-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      position: relative;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .road-card:hover {
+      border-color: var(--blue-600);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .road-day {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-600);
+      background: var(--blue-50);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+    }
+
+    .road-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .road-card p {
+      font-size: 0.88rem;
+      color: var(--slate-600);
+    }
+
+    /* ROI & Cost Estimator */
+    .calc-shell {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .calc-left { padding: 2.75rem; }
+
+    .slider-group { margin-bottom: 2.1rem; }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .slider-head label {
+      font-weight: 700;
+      color: var(--slate-900);
+      font-size: 0.95rem;
+    }
+
+    .slider-val {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue-600);
+      cursor: pointer;
+    }
+
+    .tier-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .tier-opt {
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tier-opt:hover {
+      border-color: var(--slate-400);
+    }
+
+    .tier-opt.active {
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+      box-shadow: inset 0 0 0 1px var(--blue-600);
+    }
+
+    .tier-opt strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--slate-900);
+      margin-bottom: 0.2rem;
+    }
+
+    .tier-opt span {
+      font-size: 0.78rem;
+      color: var(--slate-600);
+    }
+
+    .calc-right {
+      background: var(--navy-950);
+      color: var(--white);
+      padding: 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .savings-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34D399;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .price-big {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .calc-includes {
+      list-style: none;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 1.5rem;
+      margin: 1.5rem 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--slate-300);
+    }
+
+    .calc-includes li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .calc-includes i { color: #34D399; }
+
+    /* Governance & Leadership */
+    .gov-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .exec-note {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exec-profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .exec-avatar {
+      width: 56px;
+      height: 56px;
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      display: grid;
+      place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .exec-note blockquote {
+      font-size: 1.02rem;
+      color: var(--slate-800);
+      border-left: 3px solid var(--blue-600);
+      padding-left: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .reg-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .reg-table th, .reg-table td {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .reg-table th {
+      background: var(--slate-50);
+      color: var(--slate-600);
+      font-weight: 600;
+      width: 42%;
+    }
+
+    .reg-table td {
+      color: var(--slate-900);
+      font-weight: 600;
+    }
+
+    .reg-table tr:last-child th,
+    .reg-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Contact Section */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3.5rem;
+    }
+
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .info-box {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--blue-50);
+      border: 1px solid var(--slate-200);
+      color: var(--blue-600);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .proposal-form {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-field { margin-bottom: 1.25rem; }
+
+    .form-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--slate-900);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      color: var(--slate-900);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--blue-600);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--navy-950);
+      color: var(--slate-400);
+      padding: 4.5rem 0 2rem;
+      font-size: 0.875rem;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer h4 {
+      color: var(--white);
+      font-size: 0.95rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer a {
+      color: var(--slate-400);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer a:hover { color: var(--white); }
+
+    .footer-base {
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 1rem 1.4rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xl);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transform: translateY(160%);
+      transition: transform 0.25s ease;
+      z-index: 999;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .toast.show { transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .tab-panel.active, .calc-shell, .gov-layout, .contact-wrap {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-cols { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links, .nav-cta { display: none; }
+      .mobile-btn { display: block; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--slate-200);
+        box-shadow: var(--shadow-md);
+      }
+      .hero-kpis, .check-grid, .roadmap-grid, .tier-cards, .grid-2, .footer-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Corporate Bar -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div>Operations Center: <strong>C-213, Tower-C, Sector-62, Noida, UP 201301</strong></div>
+      <div>Corporate Desk: <strong>+91 (120) 456-7890</strong> &bull; <strong>contact@vrutilities.in</strong></div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-emblem">VR</div>
+        <div>
+          <span class="brand-title">VR UTILITIES</span>
+          <span class="brand-tag">(OPC) Private Limited</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#onboarding">7-Day Launch</a></li>
+        <li><a href="#estimator">ROI & Cost Estimator</a></li>
+        <li><a href="#governance">Governance</a></li>
+      </ul>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Request Proposal</a>
+        <button class="mobile-btn" id="mobile-btn" aria-label="Toggle Navigation"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-badge"><span></span> Enterprise BPO & Utility Operations Partner</div>
+        <h1>Precision Customer Operations & <span class="serif-accent">Utility Billing</span> Infrastructure</h1>
+        <p class="hero-sub">
+          VR Utilities (OPC) Private Limited builds and manages dedicated inbound/outbound contact centers, recurring utility billing desks, and back-office verification pods from Noida's Sector-62 IT corridor.
+        </p>
+        <div class="hero-actions">
+          <a href="#estimator" class="btn btn-primary">Calculate Outsourcing ROI</a>
+          <a href="#solutions" class="btn btn-outline">Explore Operating Models</a>
+        </div>
+        <div class="hero-kpis">
+          <div>
+            <div class="kpi-num">99.9%</div>
+            <div class="kpi-label">Voice & VoIP Uptime SLA</div>
+          </div>
+          <div>
+            <div class="kpi-num">7 Days</div>
+            <div class="kpi-label">Zero-Friction Pod Launch</div>
+          </div>
+          <div>
+            <div class="kpi-num">~38%</div>
+            <div class="kpi-label">Avg. OpEx Reduction</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark Executive SLA & Operations Monitor Card -->
+      <div class="command-card">
+        <div class="command-top">
+          <span class="command-title">Noida Delivery Hub &bull; SLA Matrix</span>
+          <span class="live-badge"><span class="live-dot"></span> Operational</span>
+        </div>
+
+        <div class="sla-bars">
+          <div>
+            <div class="bar-head"><span>First Call Resolution (FCR) Target</span><strong>92.4%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 92.4%;"></div></div>
+          </div>
+          <div>
+            <div class="bar-head"><span>Billing Reconciliation Accuracy</span><strong>99.6%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 99.6%;"></div></div>
+          </div>
+          <div>
+            <div class="bar-head"><span>Call Audit & QA Sampling</span><strong>100% Recorded</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+          </div>
+        </div>
+
+        <div class="command-footer">
+          <div>
+            <div style="color: var(--slate-400); font-size: 0.74rem;">REGISTERED ENTITY</div>
+            <strong style="color: var(--white);">MCA Approved &bull; NIC 82200</strong>
+          </div>
+          <a href="#governance" style="color: #60A5FA; text-decoration: none; font-weight: 600;">Verify CIN &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3-Tab Service Architecture Explorer -->
+  <section class="section" id="solutions">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Service Architecture</div>
+        <h2>Dedicated Operational Pods for Every Workflow</h2>
+        <p>Select a vertical below to inspect our standard operating procedures, quality controls, and deliverable structure.</p>
+      </div>
+
+      <div class="tabs-nav">
+        <button type="button" class="tab-btn active" data-tab="voice">1. Omnichannel Contact Center</button>
+        <button type="button" class="tab-btn" data-tab="billing">2. Utility & Billing Operations</button>
+        <button type="button" class="tab-btn" data-tab="backoffice">3. Back-Office & KYC Audits</button>
+      </div>
+
+      <!-- Tab 1 -->
+      <div class="tab-panel active" id="tab-voice">
+        <div>
+          <h3>Inbound & Outbound Voice Support Desk</h3>
+          <p>Trained customer relationship specialists operating on enterprise cloud telephony with skill-based IVR routing, real-time supervisor barging, and multi-lingual fluency.</p>
+          <div class="check-grid">
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> Hindi, English & Regional Support</div>
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> Customer Retention & Win-Back</div>
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> WhatsApp & Email Ticket Desk</div>
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> Weekly CSAT & AHT Calibration</div>
+          </div>
+        </div>
+        <div class="workflow-box">
+          <div class="wf-step">
+            <div class="wf-num">01</div>
+            <div><strong>Multi-Level IVR & CRM Screen-Pop</strong><div style="font-size: 0.84rem; color: var(--slate-600);">Caller history loads instantly before the agent greets the customer.</div></div>
+          </div>
+          <div class="wf-step">
+            <div class="wf-num">02</div>
+            <div><strong>Tier-1 Resolution & Escalation Matrix</strong><div style="font-size: 0.84rem; color: var(--slate-600);">Standardized SOPs resolve 90%+ queries on the first interaction.</div></div>
+          </div>
+          <div class="wf-step">
+            <div class="wf-num">03</div>
+            <div><strong>Daily MIS & Sentiment Audit</strong><div style="font-size: 0.84rem; color: var(--slate-600);">End-of-day disposition reports delivered directly to client stakeholders.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2 -->
+      <div class="tab-panel" id="tab-billing">
+        <div>
+          <h3>Utility Billing & Payment Reconciliation</h3>
+          <p>Structured administration of recurring subscriber billing cycles, payment gateway exceptions, overdue collections follow-up, and ledger dispute resolution.</p>
+          <div class="check-grid">
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> Automated Invoice Cycle Audits</div>
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> Soft Collections & Renewal Calls</div>
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> Payment Gateway Exception Desk</div>
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> ERP & Ledger Sync Compliance</div>
+          </div>
+        </div>
+        <div class="workflow-box">
+          <div class="wf-step">
+            <div class="wf-num">01</div>
+            <div><strong>Pre-Billing Data Validation</strong><div style="font-size: 0.84rem; color: var(--slate-600);">Automated and manual checks to eliminate metering or tariff anomalies.</div></div>
+          </div>
+          <div class="wf-step">
+            <div class="wf-num">02</div>
+            <div><strong>Omnichannel Payment Nudges</strong><div style="font-size: 0.84rem; color: var(--slate-600);">Timely SMS, WhatsApp, and voice reminders ahead of due dates.</div></div>
+          </div>
+          <div class="wf-step">
+            <div class="wf-num">03</div>
+            <div><strong>Dispute Closure & Settlement</strong><div style="font-size: 0.84rem; color: var(--slate-600);">48-hour SLA turnaround for customer billing adjustment tickets.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3 -->
+      <div class="tab-panel" id="tab-backoffice">
+        <div>
+          <h3>Back-Office Processing & KYC Verification</h3>
+          <p>High-accuracy document indexing, subscriber onboarding verification, and CRM data enrichment managed under strict NDA and role-based access controls.</p>
+          <div class="check-grid">
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> Maker-Checker Dual Verification</div>
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> Digital KYC & Document Audit</div>
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> Catalogue & Database Hygiene</div>
+            <div class="check-item"><i class="fa-solid fa-circle-check"></i> Zero-Data-Leakage Environment</div>
+          </div>
+        </div>
+        <div class="workflow-box">
+          <div class="wf-step">
+            <div class="wf-num">01</div>
+            <div><strong>Encrypted Queue Ingestion</strong><div style="font-size: 0.84rem; color: var(--slate-600);">Direct API or VPN connection into client ticketing/ERP portals.</div></div>
+          </div>
+          <div class="wf-step">
+            <div class="wf-num">02</div>
+            <div><strong>Dual-Pass Accuracy Check</strong><div style="font-size: 0.84rem; color: var(--slate-600);">Secondary QA review ensures 99.6%+ data entry accuracy.</div></div>
+          </div>
+          <div class="wf-step">
+            <div class="wf-num">03</div>
+            <div><strong>Hourly Throughput Tracking</strong><div style="font-size: 0.84rem; color: var(--slate-600);">Live SLA dashboards monitor backlog clearance and agent productivity.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step 7-Day Implementation Roadmap -->
+  <section class="section section-soft" id="onboarding">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Rapid Deployment</div>
+        <h2>From Contract Sign-Off to Live Operations in 7 Days</h2>
+        <p>Our standardized transition playbook eliminates operational downtime when migrating or scaling your support desk.</p>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="road-card">
+          <span class="road-day">Day 01 &ndash; 02</span>
+          <h3>Process Audit & SOP Blueprint</h3>
+          <p>Mapping call flows, escalation matrices, CRM fields, and KPI benchmarks with your operations team.</p>
+        </div>
+        <div class="road-card">
+          <span class="road-day">Day 03 &ndash; 04</span>
+          <h3>Telephony & CRM Integration</h3>
+          <p>Provisioning dedicated DID lines, IVR trees, VPN tunnels, and role-based workstation access at Noida.</p>
+        </div>
+        <div class="road-card">
+          <span class="road-day">Day 05 &ndash; 06</span>
+          <h3>Agent Bootcamp & Mock Drills</h3>
+          <p>Product certification, objection-handling roleplays, and QA scoring calibration on live test scenarios.</p>
+        </div>
+        <div class="road-card">
+          <span class="road-day">Day 07</span>
+          <h3>Go-Live & Daily MIS Cadence</h3>
+          <p>Full production cutover with real-time supervisor monitoring and daily executive SLA scorecards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Operations & ROI Cost Estimator -->
+  <section class="section" id="estimator">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Commercial Modeling</div>
+        <h2>Interactive Operations & ROI Calculator</h2>
+        <p>Configure your required seat count and shift window to compare VR Utilities' managed retainer against typical in-house NCR setup costs.</p>
+      </div>
+
+      <div class="calc-shell">
+        <div class="calc-left">
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="seats-slider">Dedicated Agent Headcount</label>
+              <span class="slider-val" id="seats-val">10 Seats</span>
+            </div>
+            <input type="range" id="seats-slider" min="2" max="100" value="10">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="hours-slider">Daily Operating Window</label>
+              <span class="slider-val" id="hours-val">12 Hours / Day</span>
+            </div>
+            <input type="range" id="hours-slider" min="8" max="24" step="4" value="12">
+          </div>
+
+          <div>
+            <div class="slider-head"><label>Service Engagement Model</label></div>
+            <div class="tier-cards">
+              <button type="button" class="tier-opt active" data-tier="standard">
+                <strong>Core Voice</strong>
+                <span>Inbound voice & email support</span>
+              </button>
+              <button type="button" class="tier-opt" data-tier="premium">
+                <strong>Blended Ops</strong>
+                <span>Voice + utility billing desk</span>
+              </button>
+              <button type="button" class="tier-opt" data-tier="enterprise">
+                <strong>Enterprise 360</strong>
+                <span>24/7 omnichannel + dedicated QA</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-right">
+          <div>
+            <div class="savings-pill" id="savings-pill">
+              <i class="fa-solid fa-arrow-trend-down"></i> Est. Annual Savings vs. In-House: ₹9,15,000
+            </div>
+            <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-400); margin-bottom: 0.35rem;">
+              Indicative Monthly Retainer
+            </div>
+            <div class="price-big" id="total-price">₹1,25,000</div>
+            <div style="font-size: 0.8rem; color: var(--slate-400);">Excl. GST &bull; Zero upfront CapEx or workstation deposit</div>
+
+            <ul class="calc-includes">
+              <li><i class="fa-solid fa-check"></i> <span id="feat-agents">10 Full-Time Trained Specialists</span></li>
+              <li><i class="fa-solid fa-check"></i> <span id="feat-shifts">12 Hours Coverage &bull; 6 Days/Week</span></li>
+              <li><i class="fa-solid fa-check"></i> Dedicated Team Lead & QA Auditor</li>
+              <li><i class="fa-solid fa-check"></i> Enterprise Cloud Telephony & Power Backup</li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn btn-accent" style="width: 100%;" id="lock-quote-btn">
+            Generate Custom Commercial Proposal &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Governance & Statutory Credentials -->
+  <section class="section section-soft" id="governance">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Corporate Governance</div>
+        <h2>Leadership & Statutory Credentials</h2>
+        <p>Incorporated under the Ministry of Corporate Affairs, Government of India, adhering to strict statutory, financial, and data security compliance.</p>
+      </div>
+
+      <div class="gov-layout">
+        <div class="exec-note">
+          <div class="exec-profile">
+            <div class="exec-avatar">VR</div>
+            <div>
+              <h3 style="font-size: 1.2rem;">Vanshika Rangbulla</h3>
+              <div style="font-size: 0.88rem; color: var(--blue-600); font-weight: 600;">Managing Director & Founder</div>
+            </div>
+          </div>
+          <blockquote>
+            "Modern enterprises need an outsourcing partner that operates with the discipline of an internal department. At VR Utilities, every seat is backed by transparent SLA telemetry, audited call quality, and accountable leadership."
+          </blockquote>
+          <p style="font-size: 0.92rem; color: var(--slate-600);">
+            Operating from Sector-62, Noida, VR Utilities provides scalable operational infrastructure for growing Indian and global businesses.
+          </p>
+        </div>
+
+        <table class="reg-table">
+          <tbody>
+            <tr>
+              <th>Registered Company Name</th>
+              <td>VR UTILITIES (OPC) PRIVATE LIMITED</td>
+            </tr>
+            <tr>
+              <th>Corporate Identity No. (CIN)</th>
+              <td><code>U82200UW2026OPC255087</code></td>
+            </tr>
+            <tr>
+              <th>Incorporation Date</th>
+              <td>30 June 2026</td>
+            </tr>
+            <tr>
+              <th>Registrar of Companies</th>
+              <td>ROC Uttar Pradesh II</td>
+            </tr>
+            <tr>
+              <th>NIC Classification</th>
+              <td>82200 (Call Center & BPO Operations)</td>
+            </tr>
+            <tr>
+              <th>Registered Address</th>
+              <td>C-213, Tower-C, Sector-62, Noida, UP 201301</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proposal Request Contact Form -->
+  <section class="section" id="contact">
+    <div class="container contact-wrap">
+      <div>
+        <div class="sec-eyebrow">Initiate Partnership</div>
+        <h2 style="font-size: 2.1rem; margin-bottom: 0.85rem;">Schedule a Discovery & Floor Walkthrough</h2>
+        <p style="color: var(--slate-600);">
+          Connect with our Noida solutions desk for a tailored commercial quote, sample MIS reports, or a physical/virtual tour of our operations center.
+        </p>
+
+        <div class="info-stack">
+          <div class="info-box">
+            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <h4 style="font-size: 0.95rem;">Noida Operations & Registered Office</h4>
+              <p style="font-size: 0.88rem; color: var(--slate-600);">C-213, Tower-C, Sector-62, Noida, Gautam Buddha Nagar, Uttar Pradesh - 201301</p>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <h4 style="font-size: 0.95rem;">Direct Corporate Desk</h4>
+              <p style="font-size: 0.88rem; color: var(--slate-600);">+91 (120) 456-7890 &bull; +91 98765 43210</p>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <h4 style="font-size: 0.95rem;">Enterprise Inquiries</h4>
+              <p style="font-size: 0.88rem; color: var(--slate-600);">contact@vrutilities.in &bull; support@vrutilities.in</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="proposal-form" id="proposal-form">
+        <h3 style="font-size: 1.35rem; margin-bottom: 1.5rem;">Request Custom SLA & Commercial Quote</h3>
+        <div class="grid-2">
+          <div class="form-field">
+            <label for="full-name">Your Full Name *</label>
+            <input type="text" id="full-name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+          </div>
+          <div class="form-field">
+            <label for="company-name">Company Name *</label>
+            <input type="text" id="company-name" class="form-input" placeholder="e.g. Apex Innovations Pvt. Ltd." required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-field">
+            <label for="email">Work Email *</label>
+            <input type="email" id="email" class="form-input" placeholder="rahul@company.com" required>
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" class="form-input" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="service-req">Operational Vertical</label>
+          <select id="service-req" class="form-input">
+            <option value="Omnichannel Contact Center">Inbound / Outbound Contact Center</option>
+            <option value="Utility & Billing Operations">Utility Billing & Payment Reconciliation</option>
+            <option value="Back-Office & KYC Audits">Back-Office Processing & KYC Audits</option>
+            <option value="Custom Managed Pod">Custom Multi-Process Managed Pod</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="message">Process Scope & Seat Requirements *</label>
+          <textarea id="message" class="form-input" rows="4" placeholder="Share required seat count, operating hours, and target launch timeline..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Commercial Request</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Corporate Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h4>VR UTILITIES (OPC) PRIVATE LIMITED</h4>
+          <p style="line-height: 1.65; margin-bottom: 1rem;">
+            Enterprise BPO, customer experience management, and utility billing operations headquartered in Noida, Uttar Pradesh.
+          </p>
+          <div style="font-family: monospace; color: var(--white); font-size: 0.8rem;">CIN: U82200UW2026OPC255087</div>
+        </div>
+        <div>
+          <h4>Capabilities</h4>
+          <ul>
+            <li><a href="#solutions">Contact Center Desk</a></li>
+            <li><a href="#solutions">Utility Billing Ops</a></li>
+            <li><a href="#solutions">Back-Office & KYC</a></li>
+            <li><a href="#onboarding">7-Day Onboarding</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Corporate</h4>
+          <ul>
+            <li><a href="#governance">MCA Credentials</a></li>
+            <li><a href="#estimator">ROI Calculator</a></li>
+            <li><a href="#contact">Schedule Walkthrough</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Registered Office</h4>
+          <p style="line-height: 1.65;">
+            C-213, Tower-C, Sector-62,<br>
+            Noida, Gautam Buddha Nagar,<br>
+            Uttar Pradesh - 201301, India
+          </p>
+        </div>
+      </div>
+      <div class="footer-base">
+        <div>&copy; 2026 VR Utilities (OPC) Private Limited. All rights reserved.</div>
+        <div>ROC Uttar Pradesh II &bull; NIC 82200</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" style="color: #34D399;"></i>
+    <span id="toast-msg">Proposal request logged.</span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mobile Menu
+      const mobileBtn = document.getElementById('mobile-btn');
+      const navLinks = document.getElementById('nav-links');
+      if (mobileBtn && navLinks) {
+        mobileBtn.addEventListener('click', () => {
+          navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+      }
+
+      // Interactive 3-Tab Solution Explorer
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          tabPanels.forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+        });
+      });
+
+      // ROI & Cost Estimator
+      const seatsSlider = document.getElementById('seats-slider');
+      const hoursSlider = document.getElementById('hours-slider');
+      const seatsVal = document.getElementById('seats-val');
+      const hoursVal = document.getElementById('hours-val');
+      const totalPrice = document.getElementById('total-price');
+      const savingsPill = document.getElementById('savings-pill');
+      const featAgents = document.getElementById('feat-agents');
+      const featShifts = document.getElementById('feat-shifts');
+      const tierOpts = document.querySelectorAll('.tier-opt');
+
+      let selectedTier = 'standard';
+      const rates = { standard: 10000, premium: 13500, enterprise: 17500 };
+
+      function updateCalculator() {
+        const seats = parseInt(seatsSlider.value, 10);
+        const hours = parseInt(hoursSlider.value, 10);
+        const mult = hours === 8 ? 1 : (hours === 12 ? 1.25 : (hours === 16 ? 1.55 : 2.1));
+
+        const monthly = Math.round(seats * rates[selectedTier] * mult);
+        // ~38% OpEx savings vs in-house NCR hiring + seat overhead
+        const annualSavings = Math.round((monthly * 12) * 0.61);
+
+        seatsVal.textContent = `${seats} Seats`;
+        hoursVal.textContent = `${hours} Hours / Day`;
+        totalPrice.textContent = `₹${monthly.toLocaleString('en-IN')}`;
+        savingsPill.innerHTML = `<i class="fa-solid fa-arrow-trend-down"></i> Est. Annual Savings vs. In-House: ₹${annualSavings.toLocaleString('en-IN')}`;
+        featAgents.textContent = `${seats} Full-Time Trained Specialists`;
+        featShifts.textContent = `${hours} Hours Coverage • 6 Days/Week`;
+      }
+
+      seatsSlider.addEventListener('input', updateCalculator);
+      hoursSlider.addEventListener('input', updateCalculator);
+
+      tierOpts.forEach(opt => {
+        opt.addEventListener('click', () => {
+          tierOpts.forEach(o => o.classList.remove('active'));
+          opt.classList.add('active');
+          selectedTier = opt.dataset.tier;
+          updateCalculator();
+        });
+      });
+
+      // Pre-fill Proposal Form from Estimator
+      document.getElementById('lock-quote-btn').addEventListener('click', () => {
+        const msg = document.getElementById('message');
+        const modelLabel = selectedTier === 'standard' ? 'CORE VOICE' : (selectedTier === 'premium' ? 'BLENDED OPS' : 'ENTERPRISE 360');
+        msg.value = `Commercial Proposal Request:\n• Headcount: ${seatsSlider.value} Dedicated Seats\n• Shift Window: ${hoursSlider.value} Hours/Day\n• Engagement Model: ${modelLabel}\n• Indicative Retainer: ${totalPrice.textContent}/month + GST`;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        showToast('Commercial estimate transferred to the proposal form.');
+      });
+
+      // Proposal Form Submission
+      document.getElementById('proposal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Thank you. Our Noida solutions desk will send your proposal within 24 hours.');
+        e.target.reset();
+      });
+
+      let toastTimer;
+      function showToast(text) {
+        const t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = text;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+      }
+
+      updateCalculator();
+    });
+  </script>
+</body>
+</html>
